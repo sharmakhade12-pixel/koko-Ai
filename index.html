@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,14 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Koko AI</title>
 <style>
-* {
-  box-sizing: border-box;
-}
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
   background: #101827;
   color: white;
+  font-family: Arial, sans-serif;
   text-align: center;
 }
 header {
@@ -22,67 +18,66 @@ header {
   padding: 25px;
   font-size: 28px;
   font-weight: bold;
+  color: #43d9ff;
 }
-main {
-  padding: 20px;
+main { padding: 20px; }
+#chat {
+  height: 55vh;
+  overflow-y: auto;
+  background: #1b2940;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: right;
 }
-.card {
-  background: #1d2b42;
-  padding: 25px;
-  margin: 20px auto;
-  border-radius: 16px;
-  max-width: 420px;
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  background: #293d59;
+  border-radius: 12px;
 }
 input {
-  width: 100%;
+  width: 65%;
   padding: 14px;
-  border: 0;
   border-radius: 10px;
-  margin: 10px 0;
-  font-size: 16px;
+  border: none;
+  margin-top: 15px;
 }
 button {
-  background: #1687ff;
-  color: white;
-  border: 0;
-  padding: 14px 25px;
+  padding: 14px;
+  border: none;
   border-radius: 10px;
-  font-size: 17px;
-}
-#welcome {
-  margin-top: 20px;
+  background: #16b9d5;
+  font-weight: bold;
 }
 </style>
 </head>
 <body>
-
-<header>🤖 Koko AI</header>
-
+<header>KOKO AI 🤖</header>
 <main>
-<div class="card">
-<h2>أهلاً بك في Koko AI</h2>
-<p>مساعدك الذكي لهادي وتوتي</p>
-
-<input id="name" placeholder="اكتب اسمك هنا">
-
-<button onclick="login()">دخول</button>
-
-<div id="welcome">
-أهلاً بك في عالم Koko AI
+<h3>أهلاً بك في مساعد كوكو الذكي</h3>
+<div id="chat">
+<div class="message">مرحباً! أنا Koko AI. كيف فيني ساعدك؟</div>
 </div>
-</div>
+<input id="msg" placeholder="اكتب رسالتك هنا">
+<button onclick="send()">إرسال</button>
 </main>
-
 <script>
-function login() {
-  const name = document.getElementById("name").value.trim();
-
-  if (name) {
-    document.getElementById("welcome").innerText =
-      "أهلاً " + name + " في Koko AI ❤️";
-  }
+function send() {
+ const input = document.getElementById("msg");
+ const chat = document.getElementById("chat");
+ const value = input.value.trim();
+ if (!value) return;
+ const message = document.createElement("div");
+ message.className = "message";
+ message.textContent = "أنت: " + value;
+ chat.appendChild(message);
+ const reply = document.createElement("div");
+ reply.className = "message";
+ reply.textContent = "Koko AI: أهلاً بك! تم استلام رسالتك. لربط الذكاء الاصطناعي نحتاج إضافة خدمة AI.";
+ chat.appendChild(reply);
+ input.value = "";
+ chat.scrollTop = chat.scrollHeight;
 }
 </script>
-
 </body>
 </html>
