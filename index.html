@@ -3,52 +3,44 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koko AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOKO AI</title>
 <style>
-body {
-  margin: 0;
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+margin:0;background:#0b1220;color:white;
+font-family:Arial,sans-serif
 }
-header {
-  background: #17243a;
-  padding: 25px;
-  font-size: 28px;
-  font-weight: bold;
-  color: #43d9ff;
+header{
+padding:22px;text-align:center;
+background:#17243a;color:#43d9ff;
+font-size:27px;font-weight:bold
 }
-main { padding: 20px; }
-#chat {
-  height: 55vh;
-  overflow-y: auto;
-  background: #1b2940;
-  border-radius: 15px;
-  padding: 12px;
-  text-align: right;
+main{padding:15px;max-width:650px;margin:auto}
+h3{text-align:center;color:#c5d8ed}
+#chat{
+height:65vh;overflow-y:auto;
+background:#17243a;border-radius:16px;
+padding:12px
 }
-.message {
-  padding: 12px;
-  margin: 10px 0;
-  background: #293d59;
-  border-radius: 12px;
+.message{
+padding:13px;margin:10px 0;
+border-radius:13px;background:#293d59;
+text-align:right;line-height:1.7;
+overflow-wrap:anywhere
 }
-input {
-  width: 65%;
-  padding: 14px;
-  border-radius: 10px;
-  border: none;
-  margin-top: 15px;
+.user{background:#075c70}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+flex:1;min-width:0;padding:14px;
+border:0;border-radius:12px;font-size:16px
 }
-button {
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #16b9d5;
-  font-weight: bold;
+button{
+border:0;border-radius:12px;
+padding:13px;background:#16b9d5;
+font-weight:bold;font-size:15px
 }
+footer{text-align:center;color:#91a4bc;padding:15px}
 </style>
 </head>
 <body>
@@ -56,27 +48,35 @@ button {
 <main>
 <h3>أهلاً بك في مساعد كوكو الذكي</h3>
 <div id="chat">
-<div class="message">مرحباً! أنا Koko AI. كيف فيني ساعدك؟</div>
+<div class="message">
+مرحباً! أنا KOKO AI ❤️
+كيف فيني ساعدك اليوم؟
 </div>
+</div>
+<div class="controls">
 <input id="msg" placeholder="اكتب رسالتك هنا">
 <button onclick="send()">إرسال</button>
+</div>
 </main>
+<footer>صُنع بحب ❤️ KOKO AI</footer>
 <script>
-function send() {
- const input = document.getElementById("msg");
- const chat = document.getElementById("chat");
- const value = input.value.trim();
- if (!value) return;
- const message = document.createElement("div");
- message.className = "message";
- message.textContent = "أنت: " + value;
- chat.appendChild(message);
- const reply = document.createElement("div");
- reply.className = "message";
- reply.textContent = "Koko AI: أهلاً بك! تم استلام رسالتك. لربط الذكاء الاصطناعي نحتاج إضافة خدمة AI.";
- chat.appendChild(reply);
- input.value = "";
- chat.scrollTop = chat.scrollHeight;
+const chat=document.getElementById("chat");
+const input=document.getElementById("msg");
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function send(){
+const value=input.value.trim();
+if(!value)return;
+addMessage("أنت: "+value,"user");
+addMessage("مرحباً! وصلتني رسالتك ❤️ سيتم تفعيل الذكاء الاصطناعي الحقيقي بعد ربط خدمة المحادثة.","");
+input.value="";
 }
 </script>
 </body>
